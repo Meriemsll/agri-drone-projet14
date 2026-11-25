@@ -208,7 +208,6 @@ def evaluate_all(model, train: dict, test: dict, sc: Scalers,
     """Compare LSTM, persistance et Random Forest sur le jeu de test.
     Sauvegarde results/lstm_metrics.json et une figure réel-vs-prédit."""
     import matplotlib
-    matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     y = test["meta"]["yield_true"].to_numpy()
     preds = {"LSTM": predict_yield(model, test, sc),

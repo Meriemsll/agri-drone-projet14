@@ -147,7 +147,6 @@ def train_tree(df: pd.DataFrame, out_dir: Path = C.RESULTS_DIR,
     final, l'évalue sur 20 % de test et exporte règles + figures."""
     import joblib
     import matplotlib
-    matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from sklearn.metrics import accuracy_score, classification_report, f1_score
     from sklearn.model_selection import GridSearchCV, train_test_split
@@ -345,7 +344,6 @@ def yield_impact(plan_zones: pd.DataFrame, baseline_t_ha: float, stage: int) -> 
 def plot_field_maps(plan: dict, grid=C.FIELD_GRID, out_path: Path | None = None):
     """Trois cartes côte à côte : état réel, diagnostic CNN, plan d'action."""
     import matplotlib
-    matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.colors import ListedColormap
     z = plan["zones"]

@@ -171,6 +171,29 @@ def load_plantvillage(source: str = "tfds", data_dir: str | Path | None = None,
             make(parts["test"], False), class_names)
 
 
+def load_plantvillage_auto(max_per_class: int | None = None, **kw):
+    """Choisit automatiquement la source de PlantVillage, dans cet ordre :
+
+    1. dossier local data/plantvillage/color (un sous-dossier par classe) ;
+    2. tensorflow-datasets ;
+    3. copie Kaggle via kagglehub.
+
+    Renvoie (train_ds, val_ds, test_ds, class_names, source). Le découpage
+    est déterministe : le notebook 04 retrouve exactement le même jeu de test.
+    """
+    local = C.DATA_DIR / "plantvillage" / "color"
+    if local.is_dir() and any(local.iterdir()):
+        return (*load_plantvillage("folder", local, max_per_class=max_per_class, **kw), str(local))
+    try:
+        return (*load_plantvillage("tfds", max_per_class=max_per_class, **kw), "tfds")
+    except Exception as e:  # pas d'accès à TFDS : repli sur Kaggle
+        print("TFDS indisponible -> Kaggle :", e)
+    import kagglehub
+    root = Path(kagglehub.dataset_download("abdallahalidev/plantvillage-dataset"))
+    color = next(p for p in root.rglob("color") if p.is_dir())
+    return (*load_plantvillage("folder", color, max_per_class=max_per_class, **kw), str(color))
+
+
 # ---------------------------------------------------------------------------
 # 3. Modèle
 # ---------------------------------------------------------------------------
@@ -257,7 +280,6 @@ def evaluate_model(model, test_ds, class_names, out_dir: Path = C.RESULTS_DIR):
     Sauvegarde : results/cnn_metrics.json et results/cnn_confusion_matrix.png.
     """
     import matplotlib
-    matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from sklearn.metrics import (accuracy_score, classification_report,
                                  confusion_matrix, f1_score)
@@ -301,7 +323,6 @@ def evaluate_model(model, test_ds, class_names, out_dir: Path = C.RESULTS_DIR):
 def plot_history(history: dict, out_path: Path = C.RESULTS_DIR / "cnn_training_curves.png"):
     """Courbes accuracy / loss train vs validation."""
     import matplotlib
-    matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     fig, axes = plt.subplots(1, 2, figsize=(11, 4))
     for ax, key in zip(axes, ["accuracy", "loss"]):
