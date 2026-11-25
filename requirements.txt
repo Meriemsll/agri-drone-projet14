@@ -1,0 +1,12 @@
+# Testé avec TensorFlow 2.21 / Python 3.13 (Colab fournit déjà TensorFlow)
+tensorflow>=2.16
+tensorflow-datasets
+kagglehub
+scikit-learn>=1.4
+pandas>=2.0
+numpy
+scipy
+matplotlib
+pillow
+joblib
+streamlit>=1.40
