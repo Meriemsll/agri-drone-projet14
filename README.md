@@ -27,7 +27,7 @@ images drone ─► CNN (MobileNetV2) ─► carte des maladies ─► foyers
 
 ## Exécution sur Google Colab (recommandé)
 
-1. Déposer `agri_drone.zip` à la racine de **Google Drive**.
+1. Sur GitHub : **Code › Download ZIP**, puis déposer `agri-drone-projet14-main.zip` (sans le décompresser) à la racine de **Google Drive** (*MyDrive*).
 2. Ouvrir chaque notebook dans Colab (*Fichier › Importer*), choisir un GPU T4, exécuter
    toutes les cellules **dans l'ordre** :
 
