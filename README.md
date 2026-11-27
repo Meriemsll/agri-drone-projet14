@@ -19,7 +19,8 @@ images drone ─► CNN (MobileNetV2) ─► carte des maladies ─► foyers
 | `src/cnn_disease.py` | Module 1 — PlantVillage, MobileNetV2, évaluation, Grad-CAM, sévérité |
 | `src/lstm_yield.py` | Module 2 — séquences `yield_df.csv`, LSTM, références, prévision |
 | `src/spraying.py` | Module 3 — impact sur le rendement, arbre de décision, simulation drone, plan |
-| `notebooks/01…04` | Notebooks Colab (entraînement + démonstration) |
+| `notebooks/00_projet_complet` | Les 3 modèles + la démonstration dans un seul notebook |
+| `notebooks/01…04` | Les mêmes étapes, un notebook par module |
 | `app/streamlit_app.py` | Application de démonstration |
 | `tests/smoke_test.py` | Test de bout en bout sur données synthétiques (CPU, ~3 min) |
 
